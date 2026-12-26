@@ -14,7 +14,13 @@ dotenv.config();
 const app = express();
 
 // ── Middleware ────────────────────────────────────────────────────────────────
-app.use(cors()); // Allow access from anywhere (update origin in production)
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true,
+  })
+);
+
 app.use(express.json()); // Parse JSON request bodies
 app.use(cookieParser()); // Parse cookies
 
