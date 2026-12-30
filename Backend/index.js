@@ -8,6 +8,7 @@ const { registerUser } = require("./Auth/registration");
 const { loginUser } = require("./Auth/Login");
 const { verifyToken } = require("./middleware/authMiddleware");
 const { getProfile } = require("./Dashboard/profile");
+const { createSensorData, getSensorData } = require("./Sensors/sensorData");
 
 dotenv.config();
 
@@ -30,6 +31,11 @@ app.post("/api/auth/login", loginUser);
 
 // ── Dashboard Routes (Protected) ──────────────────────────────────────────────
 app.get("/api/dashboard/profile", verifyToken, getProfile);
+
+// ── Sensor Routes ─────────────────────────────────────────────────────────────
+// POST is open for ESP32/Arduino hardware (optional x-api-key via SENSOR_API_KEY)
+app.post("/api/sensors/data", createSensorData);
+app.get("/api/sensors/data", verifyToken, getSensorData);
 
 // ── Central Error Handler ─────────────────────────────────────────────────────
 app.use((err, req, res, next) => {

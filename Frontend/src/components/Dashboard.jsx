@@ -311,10 +311,16 @@ function Dashboard({
 
         {/* Main Screen (Scrollable) */}
         <main className={s.mainScreen}>
-          {activeTab === "sensing" && isLoggedIn && demoProfile ? (
+          {activeTab === "sensing" && isLoggedIn ? (
             <SensorView
-              profileKey={demoProfile}
+              profileKey={demoProfile || null}
               activeArea={activeArea === "household" ? null : activeArea}
+              deviceId={
+                !demoProfile && activeArea !== "household"
+                  ? sensorLocations.find((loc) => loc.location === activeArea)?.id || null
+                  : null
+              }
+              onAuthError={onLogout}
             />
           ) : activeTab === "help" ? (
             <div className={s.helpContainer}>

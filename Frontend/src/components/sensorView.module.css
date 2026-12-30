@@ -16,11 +16,83 @@
   gap: 12px;
 }
 
+.titleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .title {
   font-size: 1.35rem;
   font-weight: 700;
   color: #f1f5f9;
   margin: 0;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.demoPill,
+.livePill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.demoPill {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.livePill {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.metaText {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.reloadBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.stateCard {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.stateError {
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.stateTitle {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.stateText {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.5;
 }
 
 .areaName {
